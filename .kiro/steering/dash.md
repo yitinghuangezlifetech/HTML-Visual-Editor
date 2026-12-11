@@ -1,3 +1,8 @@
+---
+inclusion: manual
+description: 進度儀表板：功能藍圖、Spec 文件狀態、迭代時間線（完成 Spec 或功能時更新）
+---
+
 # dash.md — 進度儀表板
 
 > 完成 Spec 文件、功能或 API 變更時，**必須更新本檔**（見 `.kiro/steering/basic.md` Section 4.3）。

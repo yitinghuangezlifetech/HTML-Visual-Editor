@@ -1,3 +1,8 @@
+---
+inclusion: always
+description: 技術棧、建置／打包／安裝／除錯指令、postMessage 協定與 Webview 三大鐵則
+---
+
 # tech.md — 技術棧與建置規範
 
 > 本檔案為專案的 **source of truth** 之一。
@@ -29,7 +34,7 @@
 
 - VS Code engine：`^1.85.0`
 - 本地需安裝 Node.js + npm（**非 Docker 專案**，無需容器）
-- 開發平台：Windows 11，shell 為 bash
+- 指令用 bash 與 Unix 路徑語法（Windows、macOS 皆同），不寫死本機路徑
 
 ---
 
@@ -52,16 +57,20 @@ esbuild 輸出：
 
 ## 打包與安裝
 
-```bash
-# 打包成 vsix
-npm exec vsce -- package --no-dependencies
-# 產出 html-visual-editor-0.1.0.vsix
+版本號以 `package.json` 的 `version` 為準，下面用 `<version>` 代替，不寫死。
 
-# 安裝（方式 A：直接複製，推薦）
-cp -r d:/html-visual-editor ~/.kiro/extensions/ezlifetech.html-visual-editor-0.1.0
+```bash
+# 打包成 vsix（在 repo 根目錄執行）
+npm exec vsce -- package --no-dependencies
+# 產出 html-visual-editor-<version>.vsix
+
+# 安裝（方式 A：直接複製，推薦；在 repo 根目錄執行）
+cp -r . ~/.kiro/extensions/ezlifetech.html-visual-editor-<version>
 
 # 安裝（方式 B）：Kiro → Ctrl+Shift+X → ... → From VSIX
 ```
+
+發行 vsix 與上架先經 1ason 同意。
 
 安裝後重啟 Kiro，開啟 `.html` 檔右鍵選「HTML Visual Editor」。
 
