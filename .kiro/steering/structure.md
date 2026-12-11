@@ -1,3 +1,8 @@
+---
+inclusion: always
+description: Extension Host／Webview 兩層架構、目錄結構與放置慣例
+---
+
 # structure.md — 專案目錄結構
 
 > 本檔案為專案的 **source of truth** 之一。
@@ -18,7 +23,7 @@
 ## 目錄結構
 
 ```
-d:/html-visual-editor/
+html-visual-editor/
 ├── src/
 │   ├── extension/                    # Extension Host（Node.js 端）
 │   │   ├── extension.ts              # 進入點：activate、註冊編輯器與指令

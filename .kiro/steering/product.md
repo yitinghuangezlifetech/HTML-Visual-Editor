@@ -1,3 +1,8 @@
+---
+inclusion: always
+description: 產品定位、使用者角色、核心功能與使用者流程
+---
+
 # product.md — 產品功能與使用者流程
 
 > 本檔案為專案的 **source of truth** 之一。
@@ -9,7 +14,7 @@
 **HTML Visual Editor** 是一個 VS Code / Kiro 擴充功能，為 `.html` 檔案提供 **WYSIWYG 視覺編輯與即時預覽**，採左右分割視圖。目標是讓使用者能同時看到原始碼與渲染結果，並用富文字方式直接編輯內容。
 
 - **發行者**：ezlifetech
-- **版本**：0.1.0
+- **版本**：以 `package.json` 的 `version` 為準
 - **負責人**：yitinghuang@ezlifetech.com.tw
 
 ---

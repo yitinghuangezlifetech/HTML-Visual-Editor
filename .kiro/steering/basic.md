@@ -1,6 +1,11 @@
+---
+inclusion: manual
+description: 設計哲學、測試標準、禁止行為與 Spec-First 流程（嚴格模式的新功能才讀）
+---
+
 # basic.md — 設計哲學與作業規範
 
-> 本檔案為專案的 **source of truth** 之一。所有對話開始前必須先讀取本檔。
+> 本 repo 的技術細節（設計哲學、測試、禁止行為、Spec-First）。流程與權限以全域規則為準；本檔需要時再讀（`inclusion: manual`）。
 > 適用對象：Kiro IDE、Claude Code、Codex 及任何協作者。
 
 ---
@@ -31,7 +36,7 @@
 
 ## 3. 禁止行為
 
-1. ❌ **禁止跳過 Spec-First 流程**（見 Section 5）：未完成三份 spec 文件並核准前，不得撰寫任何新功能程式碼。
+1. ❌ **嚴格模式的工作禁止跳過 Spec-First 流程**（見 Section 5）：未完成三份 spec 文件並核准前，不得撰寫任何新功能程式碼。
 2. ❌ **禁止口頭設計**：所有設計必須寫入檔案，不得僅在對話中口頭描述而不建檔。
 3. ❌ **禁止破壞 Webview 三大鐵則**（見 `.kiro/spec/05-history.md`）：
    - CSP 必須包含 `${webview.cspSource}`
@@ -44,9 +49,8 @@
 
 ## 4. 執行控管
 
-### 4.1 Windows 指令規範
-- 本專案於 **Windows 11** 上開發，shell 為 **bash**（Git Bash 風格）。
-- 使用 Unix 路徑語法：`/dev/null`（非 `NUL`）、forward slash。
+### 4.1 執行環境
+- 指令一律用 bash 與 Unix 路徑語法（`/dev/null`、forward slash），不寫死本機路徑或磁碟代號。
 - 搜尋優先使用 `rg`（ripgrep），列出檔案使用對應的檔案工具。
 - 本專案 **非 Docker 專案**：所有指令在本地直接執行（`npm install`、`npm run build`），無需容器。
 
@@ -64,6 +68,8 @@
 ---
 
 ## 5. 新功能開發：Spec-First 強制流程（Strict）
+
+> 本節只適用嚴格模式的工作（模式判定見全域規則）；快速模式的工作不必走三步驟。
 
 收到任何新功能需求，**禁止直接寫程式碼**。必須依序完成下列三步驟，每步驟須等待使用者確認後才進行下一步。
 
