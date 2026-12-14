@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="一張點餐單的旅程：用餐廳的八個位置理解網站請求。">
+  <meta name="author" content="奕立生活科技有限公司">
+  <title>一張點餐單的旅程｜奕立生活</title>
+  <style>
+    :root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#173b56;background:#f4f8fb;line-height:1.6;font-size:16px;--blue:#1267a6;--green:#76aa3e;--ink:#173b56;--border:#d7e5ee}
+    *{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #f5a524;outline-offset:3px}h1,h2,p{margin-top:0}.shell{max-width:1260px;margin:auto;padding:0 24px}
+    header{background:#fff;border-bottom:1px solid var(--border)}.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:78px}.brand{display:flex;align-items:center;gap:16px}.brand img{width:112px;height:auto}.brand span{border-left:1px solid var(--border);padding-left:16px;font-size:14px;font-weight:700;color:#52718a}.edition{font-size:13px;color:var(--blue);font-weight:800;text-decoration:none}
+    .intro{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding:46px 0 26px}.eyebrow{color:#588526;font-size:14px;font-weight:800;letter-spacing:.08em}.intro h1{font-size:clamp(30px,4vw,52px);line-height:1.17;letter-spacing:-.035em;margin:8px 0 12px}.intro p{max-width:690px;color:#48677e;font-size:18px;margin:0}.url{display:inline-block;font:600 14px ui-monospace,Consolas,monospace;background:#e8f1f7;border-radius:8px;padding:7px 10px;color:#07517f;white-space:nowrap}
+    .mode-box{background:#fff;border:1px solid var(--border);border-radius:18px;padding:14px 18px;min-width:256px;box-shadow:0 10px 28px #123d5c0b}.mode-box legend{font-weight:800;padding:0 5px;color:var(--ink)}.mode-box label{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-weight:650;color:#38566e}.mode-box input{accent-color:var(--blue);width:18px;height:18px}
+    .progress{display:flex;gap:6px;overflow:auto;padding:2px 0 13px;scrollbar-width:thin}.stop{flex:1 0 auto;border:1px solid var(--border);background:#fff;border-radius:11px;padding:9px 11px;color:#607e93;font-weight:700;font-size:14px;min-width:80px}.stop.current{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 4px 12px #1267a633}.stop.visited{border-color:#88b85d;color:#406e2a}.stop.skip{color:#a3afb7;background:#eff3f5;text-decoration:line-through;cursor:not-allowed}
+    .experience{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(350px,.78fr);gap:20px;align-items:stretch}.scene{border-radius:23px;overflow:hidden;border:1px solid var(--border);background:#e9f2f7;box-shadow:0 14px 40px #173b560f;position:relative;min-height:470px;display:flex;align-items:center}.scene img{display:block;width:100%;height:auto}.scene::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff77}.ticket{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-55%) rotate(-5deg);width:89px;min-height:103px;padding:9px 9px 8px;background:#fff;border:2px solid #0f618f;border-radius:6px;box-shadow:0 7px 22px #052c4e66;transition:left .45s ease,top .45s ease;z-index:2;text-align:center}.ticket::before{content:"";display:block;border-top:2px dashed #96afbe;margin-top:3px}.ticket b{display:block;font-size:19px;line-height:1.1;margin:6px 0 3px;color:#0d5f95}.ticket small{display:block;font-size:11px;font-weight:700;line-height:1.25;color:#48677e}.pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:122px;height:122px;border-radius:50%;border:3px solid #1170ad;background:#ffffff19;box-shadow:0 0 0 13px #1170ad24;pointer-events:none;transition:left .45s ease,top .45s ease}.scene-label{position:absolute;left:15px;bottom:15px;background:#123b56e9;color:white;padding:8px 13px;border-radius:9px;font-weight:700;font-size:14px}
+    .lesson{background:#fff;border:1px solid var(--border);border-radius:23px;padding:28px 30px;box-shadow:0 14px 40px #173b560f;display:flex;flex-direction:column}.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.stage{font-size:13px;font-weight:800;color:#568025;letter-spacing:.05em}.counter{font-variant-numeric:tabular-nums;font-weight:700;color:#7891a1;font-size:14px}.lesson h2{font-size:clamp(25px,2.6vw,36px);line-height:1.27;margin:14px 0 8px}.summary{font-size:18px;font-weight:700;color:#34566e;margin-bottom:23px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.explain{border-radius:14px;padding:15px;background:#f1f7e9}.explain.tech{background:#edf5fa}.explain strong{display:block;font-size:14px;color:#4c7827;margin-bottom:6px}.explain.tech strong{color:#0b659d}.explain p{margin:0;font-size:16px}.term{font-size:14px;margin:21px 0 8px}.term b{color:var(--blue)}details{border-top:1px solid var(--border);padding-top:13px;margin-top:12px;color:#48677e}summary{cursor:pointer;font-weight:750;color:#285674}details p{margin:8px 0 0}.controls{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:25px}.controls button{border-radius:10px;padding:11px 20px;font-weight:750;border:1px solid var(--blue)}.secondary{background:white;color:var(--blue)}.primary{background:var(--blue);color:white}.controls button:disabled{opacity:.42;cursor:not-allowed}
+    .takeaway{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 22px}.note{background:#fff;border:1px solid var(--border);border-radius:15px;padding:20px 22px}.note h2{font-size:18px;margin:0 0 7px}.note p{color:#4a687e;margin:0}.note.accent{border-left:5px solid var(--green)}.activity-callout{display:flex;align-items:center;justify-content:space-between;gap:22px;background:#e8f3f9;border:1px solid #b8d7e8;border-radius:17px;padding:23px 26px;margin-bottom:36px}.activity-callout h2{font-size:21px;margin:0 0 4px}.activity-callout p{margin:0;color:#456a81}.activity-callout a{display:inline-block;white-space:nowrap;background:var(--blue);color:white;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 18px}.activity-callout a:hover{background:#07598f}.activity-callout a:focus-visible{outline:3px solid #f5a524;outline-offset:3px}footer{border-top:1px solid var(--border);padding:20px 0 32px;color:#71889a;font-size:13px}
+    @media(max-width:940px){.intro{grid-template-columns:1fr}.mode-box{width:max-content;max-width:100%}.experience{grid-template-columns:1fr}.scene{min-height:0}.lesson{min-height:440px}}
+    @media(max-width:560px){.shell{padding:0 16px}.header-inner{min-height:66px}.brand img{width:88px}.brand span{font-size:12px;padding-left:10px}.edition{font-size:12px}.intro{padding:29px 0 22px;gap:18px}.intro p{font-size:16px}.mode-box{width:100%}.scene{border-radius:17px}.ticket{width:68px;min-height:83px;padding:6px}.ticket b{font-size:15px}.ticket small{font-size:9px}.pin{width:90px;height:90px}.lesson{border-radius:17px;padding:22px 19px;min-height:465px}.two{grid-template-columns:1fr}.takeaway{grid-template-columns:1fr}.activity-callout{display:block;padding:20px}.activity-callout a{margin-top:15px}.controls button{padding:10px 14px}.scene-label{font-size:12px;padding:5px 8px}}
+    @media(prefers-reduced-motion:reduce){.ticket,.pin{transition:none}}
+  </style>
+</head>
+<body>
+  <header><div class="shell header-inner"><div class="brand"><img src="assets/ezlife-logo.png" alt="奕立生活科技"><span>資訊基礎教育</span></div><a class="edition" href="activities.html">四種互動練習</a></div></header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title"><div><div class="eyebrow">從一個問題開始</div><h1 id="title">一張點餐單的旅程</h1><p>客人在手機打開菜單後，這張單要經過誰的手？跟著它走一趟，就能看懂網站如何把請求變成畫面。</p><p style="margin-top:14px"><span class="url">https://www.example.com/menu?table=3</span></p></div><fieldset class="mode-box"><legend>這次要看的菜單</legend><label><input type="radio" name="mode" value="dynamic" checked>現做菜單：需要廚房與庫房</label><label><input type="radio" name="mode" value="static">現成頁面：外場直接回覆</label></fieldset></section>
+    <nav class="progress" id="progress" aria-label="點餐單經過的位置"></nav>
+    <section class="experience" aria-label="點餐單旅程"><div class="scene" id="scene"><img src="assets/restaurant.jpg" alt="餐廳剖面圖，從客人的家、路口、入口、外場到廚房與庫房"><div class="pin" aria-hidden="true"></div><div class="ticket" aria-hidden="true"><b>點餐單</b><small id="receipt-place">客人的家</small></div><div class="scene-label" id="scene-label"></div></div><article class="lesson" aria-live="polite"><div class="lesson-top"><span class="stage" id="stage"></span><span class="counter" id="counter"></span></div><h2 id="step-title"></h2><p class="summary" id="step-summary"></p><div class="two"><div class="explain"><strong>在餐廳</strong><p id="restaurant"></p></div><div class="explain tech"><strong>在資訊系統</strong><p id="technology"></p></div></div><p class="term">這一步先記住：<b id="term"></b></p><details id="more"><summary>多知道一點</summary><p id="detail"></p></details><div class="controls"><button class="secondary" id="prev" type="button">上一站</button><button class="primary" id="next" type="button">下一站</button></div></article></section>
+    <section class="takeaway" aria-label="教學提醒"><div class="note accent"><h2>店長一直在照看全程</h2><p>身分與權限、加密、日誌、監控和備份橫跨各站；安全與維運不是單子的最後一站。</p></div><div class="note"><h2>看完再回想</h2><p>網域幫你記住店名，DNS 查位置，IP 幫封包找到目的地。現成頁面可能不進廚房與庫房。</p></div></section>
+    <section class="activity-callout" aria-labelledby="activity-title"><div><h2 id="activity-title">看懂了？換你來判斷。</h2><p>四種互動練習：角色接力、故障定位、剖面圖探索、模擬請求。</p></div><a href="activities.html">進入互動練習</a></section>
+  </main>
+  <footer><div class="shell">© 2026 奕立生活科技有限公司　資訊餐廳教學素材。餐廳情境用來建立直覺，實際技術行為以系統設定為準。</div></footer>
+  <script>
+    const stops=[
+      {short:'客人',place:'街對面的家',title:'客人拿出點餐單',summary:'從一個網址開始。',restaurant:'客人用手機打開店家的菜單，說明自己想看哪一頁。',technology:'瀏覽器解析網址，知道要使用 HTTPS、找哪個網域、要求 /menu。',term:'瀏覽器與網址',detail:'table=3 是附在網址上的查詢參數，可讓網站知道客人指定了 3 號桌。',x:14,y:54},
+      {short:'招牌',place:'路口招牌與導航',title:'導航查出店的位置',summary:'先把好記的名稱換成可連線的位址。',restaurant:'客人認得招牌上的店名，導航查出它的位置。',technology:'DNS 查詢 www.example.com 對應的 IP；若已有可用快取，這次可能不用再查。',term:'網域與 DNS',detail:'DNS 查詢本身也要透過網路連到解析器；DNS 提供位址，不負責把封包一路送到餐廳。',x:29,y:64},
+      {short:'街道',place:'社區大門與馬路',title:'點餐單開始上路',summary:'有了目的地，資料才能走向主機。',restaurant:'客人經過社區大門與道路，走向店家。',technology:'設備把封包送往目的 IP；閘道、NAT、路由與防火牆會影響它能否抵達。',term:'IP 位址與路由',detail:'IP 是網路上的位址，比喻成 GPS 座標只是幫助理解定位；IP 不等於實際經緯度。',x:24,y:37},
+      {short:'入口',place:'入口大廳',title:'確認店家並安全交談',summary:'走對入口，也要確認對方是誰。',restaurant:'客人看見店家的執照，走進可保護談話內容的包廂。',technology:'瀏覽器建立 HTTPS 連線，檢查 TLS 憑證，然後送出 HTTP 請求。',term:'HTTPS 與 TLS 憑證',detail:'憑證協助確認網站身分與建立加密連線；它不保證網站所有內容都正確或安全。',x:43,y:47},
+      {short:'外場',place:'外場服務區',title:'服務生接下點餐單',summary:'外場決定直接回覆，還是交給廚房。',restaurant:'服務生手上有現成菜單就能交給客人；若要依桌號現做，就把單送進廚房。',technology:'網頁伺服器可直接提供靜態檔案，也可把動態請求轉交應用程式。',term:'網頁伺服器',detail:'真實網站可能還有 CDN、反向代理與負載平衡器先接待或分流。',x:55,y:48},
+      {short:'廚房',place:'開放式廚房',title:'廚師照食譜處理',summary:'依桌號與規則產生菜單。',restaurant:'廚師讀點餐單，依食譜確認這桌可看到哪些品項。',technology:'已部署的後端程式驗證輸入、執行規則，必要時呼叫 API 或資料服務。',term:'後端程式碼',detail:'開發、測試和部署發生在上線前；每次收到請求時，程式執行已部署的規則。',x:70,y:44},
+      {short:'庫房',place:'後方庫房',title:'需要時才去庫房',summary:'查資料是有條件的一步。',restaurant:'廚師照取貨單確認品項與庫存；有些東西已在出餐口備好。',technology:'應用程式可能先查快取，再讀寫資料庫；靜態頁面通常可以略過這一步。',term:'資料庫與快取',detail:'資料庫保存資料，快取暫存常用結果。備份是故障後復原資料的另一個安排。',x:91,y:45},
+      {short:'回到客人',place:'客人的手機',title:'餐點送回客人手上',summary:'請求完成，畫面出現。',restaurant:'外場把菜單或餐點交回客人；客人拿到結果。',technology:'伺服器回傳 HTTP 狀態與內容，瀏覽器解析 HTML、CSS、JavaScript 並顯示畫面。',term:'HTTP 回應與畫面呈現',detail:'瀏覽器若還需要圖片或樣式檔，會另外發出請求；整個過程可能不只一張單。',x:14,y:54}
+    ];
+    let index=0,mode='dynamic';
+    const $=id=>document.getElementById(id);
+    // 對照：render，決定每張點餐單實際經過哪些位置。
+    function path(){return mode==='static'?[0,1,2,3,4,7]:[0,1,2,3,4,5,6,7]}
+    // 對照：go，更新畫面上的點餐單與教學文字。
+    function render(){
+      const s=stops[index],p=path(),position=p.indexOf(index);
+      $('scene').style.setProperty('--x',s.x+'%');$('scene').style.setProperty('--y',s.y+'%');
+      $('receipt-place').textContent=s.place;$('scene-label').textContent='點餐單目前在：'+s.place;
+      $('stage').textContent='餐廳裡的 '+s.short;$('counter').textContent=(position+1)+' / '+p.length;
+      $('step-title').textContent=s.title;$('step-summary').textContent=s.summary;
+      $('restaurant').textContent=s.restaurant;$('technology').textContent=s.technology;
+      $('term').textContent=s.term;$('detail').textContent=s.detail;$('more').open=false;
+      $('prev').disabled=position===0;$('next').textContent=position===p.length-1?'再走一次':'下一站';
+      $('progress').replaceChildren(...stops.map((item,i)=>{const b=document.createElement('button');b.type='button';b.className='stop'+(i===index?' current':p.indexOf(i)<0?' skip':p.indexOf(i)<position?' visited':'');b.textContent=item.short;b.setAttribute('aria-current',i===index?'step':'false');if(!p.includes(i)){b.disabled=true;b.title='現成頁面由外場直接回覆';}else b.addEventListener('click',()=>go(i));return b}));
+      $('progress').querySelector('.current')?.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+    // 對照：render，切換到一個仍在本次旅程中的位置。
+    function go(i){if(!path().includes(i))return;index=i;render()}
+    $('prev').addEventListener('click',()=>{const p=path();go(p[p.indexOf(index)-1])});
+    $('next').addEventListener('click',()=>{const p=path(),n=p.indexOf(index);go(p[n===p.length-1?0:n+1])});
+    document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener('change',e=>{mode=e.target.value;if(!path().includes(index))index=4;render()}));
+    document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','SUMMARY'].includes(document.activeElement.tagName))return;const p=path(),n=p.indexOf(index);if(e.key==='ArrowRight'&&n<p.length-1)go(p[n+1]);if(e.key==='ArrowLeft'&&n>0)go(p[n-1])});
+    render();
+  </script>
+</body>
+</html>

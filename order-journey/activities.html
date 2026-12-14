@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用四種互動練習，從餐廳角色理解網站請求、故障定位與資料流。">
+  <meta name="author" content="奕立生活科技有限公司">
+  <title>資訊餐廳互動練習｜奕立生活</title>
+  <style>
+    :root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#173b56;background:#f4f8fb;line-height:1.6;--blue:#1267a6;--navy:#173b56;--green:#6d9c35;--soft:#e8f1f7;--border:#d7e5ee}
+    *{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f5a524;outline-offset:3px}h1,h2,h3,p{margin-top:0}.shell{max-width:1260px;margin:auto;padding:0 24px}
+    header{background:#fff;border-bottom:1px solid var(--border)}.header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:16px}.brand img{width:112px;height:auto}.brand span{border-left:1px solid var(--border);padding-left:16px;font-size:14px;font-weight:800;color:#52718a}.back{color:var(--blue);font-weight:800;text-decoration:none}.back:hover{text-decoration:underline}
+    .hero{padding:48px 0 31px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:end}.eyebrow{font-size:14px;font-weight:900;letter-spacing:.08em;color:#588526}.hero h1{font-size:clamp(32px,4.4vw,56px);line-height:1.12;letter-spacing:-.035em;margin:9px 0 14px}.hero p{font-size:18px;max-width:740px;color:#4b687d;margin:0}.hero-note{padding:20px;background:#e7f1f8;border-left:5px solid var(--blue);border-radius:0 15px 15px 0;color:#355b74;font-weight:650}.hero-note strong{display:block;color:#1c668c;margin-bottom:4px}
+    .workspace{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;margin-bottom:42px;align-items:start}.modules{display:grid;gap:9px;position:sticky;top:18px}.module-link{width:100%;text-align:left;border:1px solid var(--border);background:#fff;border-radius:14px;padding:16px 18px;color:#45677f;box-shadow:0 5px 18px #173b5608}.module-link strong{display:block;font-size:17px;color:var(--navy);line-height:1.3}.module-link span{font-size:13px;font-weight:700;color:#6b8798}.module-link:hover{border-color:#a0c1d5}.module-link.is-active{border-color:var(--blue);background:#eaf4fa;box-shadow:inset 4px 0 var(--blue)}.module-link.is-active strong{color:#075c92}
+    .pane{background:#fff;border:1px solid var(--border);border-radius:22px;padding:30px;box-shadow:0 15px 42px #173b560c;min-height:600px}.pane[hidden],.hidden{display:none!important}.pane-kicker{color:#618c2c;font-size:13px;font-weight:900;letter-spacing:.08em}.pane h2{font-size:clamp(25px,2.7vw,36px);line-height:1.25;margin:7px 0 10px}.pane-lead{color:#506f83;font-size:17px;margin-bottom:25px}.line{height:1px;background:var(--border);margin:22px 0}.micro{font-size:13px;color:#6c8394}.muted{color:#536f81}.primary,.secondary{border:1px solid var(--blue);border-radius:10px;padding:11px 18px;font-weight:800}.primary{color:#fff;background:var(--blue)}.primary:hover{background:#07598f}.secondary{color:var(--blue);background:white}.secondary:hover{background:#eff7fb}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.badge{display:inline-flex;align-items:center;background:#edf5e5;color:#46721d;border-radius:50px;font-size:13px;font-weight:800;padding:5px 11px}
+    .scenario{background:#f1f7e9;border-radius:16px;padding:20px 22px;border-left:5px solid #8ab75a}.scenario .tag{font-weight:900;color:#568025;font-size:13px}.scenario h3{font-size:22px;margin:4px 0 5px}.scenario p{margin:0;color:#3c5a42}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:19px}.option{border:1px solid #bfd4df;background:#fff;color:#24526c;text-align:left;border-radius:12px;padding:14px 16px;font-weight:800;min-height:68px}.option:hover{border-color:var(--blue);background:#f0f8fc}.option.right{background:#e8f5e5;border-color:#6c9e45;color:#386823}.option.wrong{background:#fff0eb;border-color:#cd886f;color:#9d4d35}.feedback{border-radius:13px;padding:15px 17px;margin-top:17px;font-weight:650}.feedback.good{background:#eaf5e7;color:#3f6d29}.feedback.try{background:#fff2eb;color:#95513a}.feedback strong{display:block;margin-bottom:3px}.relay-history{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:15px;min-height:32px}.relay-history .badge:not(:last-child)::after{content:""}.thin-bar{height:7px;border-radius:99px;background:#e3eef4;overflow:hidden;margin-bottom:17px}.thin-bar span{display:block;height:100%;background:linear-gradient(90deg,#65a932,#1675ae);width:0;transition:width .25s ease}
+    .case-tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 13px}.case-tab{white-space:nowrap;border:1px solid var(--border);background:#fff;border-radius:10px;color:#547087;padding:8px 14px;font-size:14px;font-weight:800}.case-tab.is-active{background:var(--blue);color:#fff;border-color:var(--blue)}.clue{display:grid;grid-template-columns:80px 1fr;gap:12px;background:#edf5fa;padding:14px 17px;border-radius:11px;margin-top:13px;color:#365d74}.clue strong{color:#0b659d}.diagnostic-note{background:#f7f9fb;border-left:4px solid #9bb2c0;padding:13px 16px;margin-top:24px;border-radius:0 10px 10px 0;font-size:14px;color:#5a7180}
+    .map-wrap{position:relative;border-radius:17px;overflow:hidden;border:1px solid var(--border);background:#dae9ef}.map-wrap img{display:block;width:100%;height:auto}.map-shade{position:absolute;inset:0;background:#102b40a3;pointer-events:none;mask-image:radial-gradient(ellipse 20% 28% at var(--focus-x,50%) var(--focus-y,50%),transparent 30%,#000 100%)}.map-wrap.is-empty .map-shade{mask-image:none}.map-point{position:absolute;left:var(--point-x);top:var(--point-y);transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;width:21px;height:21px;background:var(--green);box-shadow:0 2px 8px #001f3e9c;z-index:2;padding:0}.map-point.is-current{width:30px;height:30px;background:#f5aa2b;box-shadow:0 0 0 8px #ffce654f,0 2px 8px #001f3e9c}.map-caption{position:absolute;left:13px;bottom:13px;background:#123b56ed;color:#fff;border-radius:9px;padding:7px 12px;font-size:14px;font-weight:800;max-width:calc(100% - 26px)}.layer-stack{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.layer-chip{border:1px solid #afc9d8;background:white;border-radius:99px;padding:7px 12px;color:#45677e;font-size:13px;font-weight:800}.layer-chip.is-current{background:#eaf4fa;border-color:var(--blue);color:#075b91}.layer-detail{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layer-detail>div{background:#f1f7e9;padding:16px 18px;border-radius:13px}.layer-detail>div:nth-child(3){background:#edf5fa}.layer-detail strong{display:block;color:#487526;margin-bottom:4px}.layer-detail>div:nth-child(3) strong{color:#0b659d}.layer-detail p{margin:0}.layer-detail h3{grid-column:1/-1;margin:0 0 2px;font-size:21px}.placeholder{background:#f2f6f8;border:1px dashed #bad0dc;border-radius:13px;padding:18px;color:#58758a}
+    .practice-setup{display:grid;grid-template-columns:1fr 1fr;gap:15px}.practice-setup fieldset{border:1px solid var(--border);border-radius:14px;padding:14px 17px;margin:0}.practice-setup legend{font-weight:900;padding:0 5px}.practice-setup label{display:block;padding:6px 0;font-weight:700;color:#365a71}.practice-setup input{accent-color:var(--blue);margin-right:8px}.practice-setup .prediction{border:1px solid var(--border);border-radius:14px;padding:15px 17px}.prediction strong{display:block;margin-bottom:10px}.prediction-buttons{display:flex;gap:8px;flex-wrap:wrap}.prediction-buttons button[aria-pressed="true"]{background:#e7f3e1;color:#3b6d27;border-color:#68a03c}.request-box,.response-box{background:#18364b;color:#eef8ff;border-radius:13px;padding:15px 17px;font:600 14px/1.7 ui-monospace,Consolas,monospace;overflow:auto;white-space:pre-wrap}.request-box strong,.response-box strong{color:#a5d879}.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.practice-grid h3{font-size:16px;margin-bottom:8px}.trace-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}.trace-list li{border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:#4e6a7b}.trace-list strong{display:block;color:#0a6297}.trace-current{background:#eef7eb;border:1px solid #c6dfb6;border-radius:12px;padding:15px 17px;margin-top:17px}.trace-current strong{display:block;color:#4e7b2b;margin-bottom:4px}.trace-current p{margin:0}.practice-result{margin-top:16px;background:#eaf4f9;border-radius:12px;padding:14px 17px;color:#355d73;font-weight:700}
+    footer{border-top:1px solid var(--border);padding:20px 0 32px;color:#71889a;font-size:13px}
+    @media(max-width:930px){.hero{grid-template-columns:1fr;gap:18px}.hero-note{max-width:600px}.workspace{grid-template-columns:1fr}.modules{position:static;display:flex;overflow:auto;padding-bottom:5px}.module-link{min-width:185px;flex:1}.pane{min-height:0}}
+    @media(max-width:630px){.shell{padding:0 16px}.header-inner{min-height:66px}.brand img{width:88px}.brand span{font-size:12px;padding-left:10px}.back{font-size:13px}.hero{padding:30px 0 24px}.hero p{font-size:16px}.pane{padding:21px 17px;border-radius:17px}.options,.layer-detail,.practice-setup,.practice-grid{grid-template-columns:1fr}.option{min-height:56px}.scenario{padding:16px}.map-point{width:18px;height:18px}.map-point.is-current{width:27px;height:27px}}
+    @media(prefers-reduced-motion:reduce){.thin-bar span{transition:none}}
+  </style>
+</head>
+<body>
+  <header><div class="shell header-inner"><div class="brand"><img src="assets/ezlife-logo.png" alt="奕立生活科技"><span>資訊基礎教育</span></div><a class="back" href="index.html">回到點餐單旅程</a></div></header>
+  <main class="shell">
+    <section class="hero"><div><div class="eyebrow">資訊餐廳 · 互動練習</div><h1>從看懂流程，到自己會判斷</h1><p>同一家餐廳，換四種玩法。先跟著角色接力，再找出故障可能發生的位置；最後親手模擬一張網頁請求。</p></div><div class="hero-note"><strong>使用方式</strong>每個活動都能獨立完成。選一種最想嘗試的玩法開始，答錯也會得到線索。</div></section>
+    <div class="workspace" id="activities">
+      <nav class="modules" aria-label="選擇互動練習">
+        <button class="module-link is-active" type="button" data-panel="relay" aria-current="true"><span>把單交給誰</span><strong>餐廳角色接力</strong></button>
+        <button class="module-link" type="button" data-panel="diagnose"><span>從線索找位置</span><strong>網站出狀況</strong></button>
+        <button class="module-link" type="button" data-panel="reveal"><span>把空間與概念接起來</span><strong>逐層揭露剖面圖</strong></button>
+        <button class="module-link" type="button" data-panel="practice"><span>親手送出模擬請求</span><strong>看得見的操作練習</strong></button>
+      </nav>
+      <div>
+        <section class="pane" id="relay" aria-labelledby="relay-title">
+          <div class="pane-kicker">角色接力</div><h2 id="relay-title">這張點餐單，下一棒交給誰？</h2><p class="pane-lead">依照客人要求「3 號桌菜單」的情境，選出下一位接手的角色。每次選對，才會繼續往前。</p>
+          <div class="relay-history" id="relay-history" aria-label="已完成的接力"></div><div class="thin-bar" aria-hidden="true"><span id="relay-bar"></span></div>
+          <div class="scenario"><div class="tag" id="relay-stage"></div><h3 id="relay-question"></h3><p id="relay-clue"></p></div>
+          <div class="options" id="relay-options"></div><div class="feedback hidden" id="relay-feedback" role="status" aria-live="polite"></div>
+          <div class="actions"><button class="primary hidden" id="relay-next" type="button">交給下一位</button><button class="secondary" id="relay-reset" type="button">重新接力</button></div>
+        </section>
+        <section class="pane" id="diagnose" aria-labelledby="diagnose-title" hidden>
+          <div class="pane-kicker">故障定位</div><h2 id="diagnose-title">網站出狀況，先找哪個位置？</h2><p class="pane-lead">依線索選「最值得先檢查」的位置。真實故障可能有多個原因；這裡練習縮小範圍。</p>
+          <div class="case-tabs" id="case-tabs" aria-label="選擇故障情境"></div>
+          <div class="scenario"><div class="tag" id="case-tag"></div><h3 id="case-title"></h3><p id="case-symptom"></p><div class="clue"><strong>線索</strong><span id="case-clue"></span></div></div>
+          <div class="options" id="case-options"></div><div class="feedback hidden" id="case-feedback" role="status" aria-live="polite"></div>
+          <div class="diagnostic-note">診斷順序是一個起點，不是結論。實際維運還會看日誌、監控與同時間的變更。</div>
+        </section>
+        <section class="pane" id="reveal" aria-labelledby="reveal-title" hidden>
+          <div class="pane-kicker">空間探索</div><h2 id="reveal-title">一層一層，看見資訊餐廳</h2><p class="pane-lead">每揭露一個位置，就把餐廳場景與一個資訊概念連起來。已揭露的位置可回頭點選。</p>
+          <div class="map-wrap is-empty" id="map-wrap"><img src="assets/restaurant.jpg" alt="餐廳剖面圖：客人的家、道路、路口看板、入口、外場、廚房、庫房與樓上辦公室"><div class="map-shade" aria-hidden="true"></div><div id="map-points"></div><div class="map-caption" id="map-caption">先從街對面拿手機的客人開始。</div></div>
+          <div class="layer-stack" id="layer-stack" aria-label="已揭露的位置"></div><div class="placeholder" id="layer-placeholder">按「揭露下一個位置」，看第一個資訊層級在哪裡。</div>
+          <div class="layer-detail hidden" id="layer-detail"><h3 id="layer-title"></h3><div><strong>在餐廳</strong><p id="layer-place"></p></div><div><strong>在資訊系統</strong><p id="layer-tech"></p></div></div>
+          <div class="actions"><button class="primary" id="layer-next" type="button">揭露下一個位置</button><button class="secondary" id="layer-reset" type="button">重新探索</button></div>
+        </section>
+        <section class="pane" id="practice" aria-labelledby="practice-title" hidden>
+          <div class="pane-kicker">操作練習</div><h2 id="practice-title">送出一張看得見的網頁請求</h2><p class="pane-lead">先預測會不會查資料庫，再逐步展開模擬紀錄。這裡只在頁面內演示，不會向範例網址送出真正請求。</p>
+          <div class="practice-setup"><fieldset><legend>選擇請求</legend><label><input type="radio" name="practice-mode" value="dynamic" checked>3 號桌即時菜單（快取未命中）</label><label><input type="radio" name="practice-mode" value="static">現成菜單頁面</label></fieldset><div class="prediction"><strong>你預測：這次會查資料庫嗎？</strong><div class="prediction-buttons"><button class="secondary" type="button" data-prediction="yes" aria-pressed="false">會</button><button class="secondary" type="button" data-prediction="no" aria-pressed="false">不會</button></div><span class="micro" id="prediction-note">先選一個答案，才開始模擬。</span></div></div>
+          <div class="practice-grid"><div><h3>送出的請求</h3><div class="request-box" id="request-box"></div></div><div><h3>收到的回應</h3><div class="response-box" id="response-box">等待請求送出…</div></div></div>
+          <div class="actions"><button class="primary" id="practice-run" type="button" disabled>送出模擬請求</button><button class="primary hidden" id="practice-next" type="button">觀察下一步</button><button class="secondary hidden" id="practice-reset" type="button">重新練習</button></div>
+          <div class="trace-current hidden" id="trace-current" aria-live="polite"><strong id="trace-role"></strong><p id="trace-analogy"></p></div><ol class="trace-list" id="trace-list" aria-label="已經過的步驟"></ol><div class="practice-result hidden" id="practice-result" role="status"></div>
+          <div class="diagnostic-note">這是刻意簡化的單次請求。真實網頁還可能分別取得圖片、樣式與程式檔，並經過 CDN 或反向代理。</div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer><div class="shell">© 2026 奕立生活科技有限公司　資訊餐廳教學素材。餐廳情境用來建立直覺；故障診斷與請求紀錄為教學模擬。</div></footer>
+  <script>
+    const $ = id => document.getElementById(id);
+    const relayRounds = [
+      {stage:'客人 → 找店',question:'店名要先交給誰查位置？',clue:'客人輸入 www.example.com，還不知道可連線的位址。',options:['導航員（DNS）','廚師（應用程式）','庫管（資料庫）'],answer:0,why:'導航員把好記的網域名稱查成可連線的 IP；已有快取時，可能不用再次詢問 DNS。'},
+      {stage:'找到位置 → 上路',question:'有了 IP，誰負責讓資料上路？',clue:'現在已知道目的地，點餐單要往餐廳方向移動。',options:['庫管（資料庫）','道路與交通員（路由）','導航員（DNS）'],answer:1,why:'封包沿網路路由前往目的地；DNS 查位址，不負責運送封包。'},
+      {stage:'安全抵達 → 接單',question:'過了入口後，誰先接住請求？',clue:'HTTPS 連線已建立，店裡要判斷這張單能否直接回覆。',options:['外場接待（網頁伺服器）','庫管（資料庫）','客人（瀏覽器）'],answer:0,why:'網頁伺服器可直接提供現成頁面，或把需要處理的請求交給應用程式。'},
+      {stage:'需要現做 → 處理',question:'3 號桌菜單要依規則產生，交給誰？',clue:'這張單不能只拿現成的檔案回覆。',options:['導航員（DNS）','廚師（後端程式）','道路與交通員（路由）'],answer:1,why:'已部署的後端程式讀取條件、驗證輸入，依規則決定要回傳的內容。'},
+      {stage:'需要即時資料 → 查詢',question:'快取沒有這份資料，廚師下一步找誰？',clue:'這次明確設定為「快取未命中」。',options:['庫管（資料庫）','入口接待（TLS）','路口招牌（網域）'],answer:0,why:'應用程式向資料庫讀取需要的資料，再整理回覆；不是每張點餐單都會走到庫房。'}
+    ];
+    const cases = [
+      {tab:'找不到店',title:'輸入網址卻找不到網站',symptom:'瀏覽器還沒顯示任何來自網站的回應。',clue:'畫面顯示 DNS_PROBE_FINISHED_NXDOMAIN。',options:['網域與 DNS','後端程式碼','資料庫','瀏覽器排版'],answer:0,why:'先確認網域拼字、DNS 紀錄與解析結果。這個訊息表示名稱解析沒有找到對應紀錄。'},
+      {tab:'進不去門',title:'網址正確，瀏覽器卻警告連線',symptom:'進入網站前就看到安全警告。',clue:'憑證上的網站名稱與網址不一致。',options:['資料庫','HTTPS 與 TLS 憑證','網頁伺服器的菜單內容','CSS 樣式'],answer:1,why:'先檢查憑證涵蓋的網域與伺服器 TLS 設定。這不代表網站程式或資料庫已經收到請求。'},
+      {tab:'一直等候',title:'網站長時間沒有回應',symptom:'連線逾時，還沒有收到 HTTP 狀態碼。',clue:'DNS 已解析到 IP，但連到指定主機的路徑不通。',options:['資料庫內容','瀏覽器字型','網路、路由與防火牆','頁面文案'],answer:2,why:'先檢查網路可達性、路由、防火牆與主機連線。逾時也可能涉及服務未啟動，需搭配監控確認。'},
+      {tab:'現做失敗',title:'現成菜單能看，送出點餐卻失敗',symptom:'送出後收到 HTTP 500。',clue:'後端日誌顯示處理桌號時拋出程式錯誤。',options:['DNS','後端程式碼與日誌','客人的住址','TLS 憑證'],answer:1,why:'先從該請求的後端日誌與程式錯誤查起。500 表示伺服器處理失敗，但單看狀態碼還不能判定原因。'},
+      {tab:'庫房失聯',title:'菜單頁面開得了，庫存卻載不出來',symptom:'庫存區塊顯示資料讀取失敗。',clue:'應用程式日誌記錄 database connection refused。',options:['網域招牌','資料庫連線','餐廳門口憑證','瀏覽器字型'],answer:1,why:'先檢查應用程式到資料庫的連線、資料庫服務與存取設定；「連不上」與「資料內容錯」是不同問題。'},
+      {tab:'按鈕沒反應',title:'頁面看得到，點按鈕卻沒有動作',symptom:'HTML 已正常顯示。',clue:'瀏覽器開發者工具顯示 JavaScript 執行錯誤。',options:['前端程式碼','DNS','資料庫備份','IP 位址'],answer:0,why:'先查看瀏覽器端的 JavaScript 錯誤與相關程式。畫面已載入，不代表互動程式也正常。'}
+    ];
+    const layers = [
+      {name:'使用者端',place:'街對面客人的家；客人站在門口拿手機。',tech:'瀏覽器讀取網址並準備發出請求。',x:14,y:54},
+      {name:'網域與 DNS',place:'路口的招牌立牌與導航看板。',tech:'網域是好記的名稱；DNS 協助找出可連線的 IP。',x:29,y:64},
+      {name:'網路與位址',place:'社區大門、警衛室、停車與馬路。',tech:'IP 與路由讓封包前往目的地；防火牆等規則也可能擋住它。',x:24,y:37},
+      {name:'協定與加密',place:'入口大廳的執照與可保護談話的包廂。',tech:'瀏覽器檢查 TLS 憑證，建立 HTTPS 連線後送出 HTTP 請求。',x:43,y:47},
+      {name:'伺服器主機',place:'外場的圓桌、盆栽與服務生。',tech:'網頁伺服器接單，提供靜態檔案或轉交應用程式。',x:55,y:48},
+      {name:'程式碼開發',place:'開放式廚房的爐台、廚師與攤開的食譜。',tech:'開發時寫好的規則已部署；請求到來時由程式執行。',x:70,y:44},
+      {name:'資料庫儲存',place:'後方庫房的貨架、木箱與酒桶。',tech:'需要時讀寫資料庫，也可能先使用快取；靜態頁面可略過。',x:91,y:45},
+      {name:'安全與維運',place:'樓上店長辦公室的監視螢幕、保全與金鑰匙。',tech:'權限、監控、日誌與備份支援整條流程，並非請求最後才走的一站。',x:81,y:19}
+    ];
+    const practiceEvents = {
+      dynamic:[
+        {role:'瀏覽器',trace:'解析網址：/menu?table=3',analogy:'客人寫下「我要看 3 號桌菜單」。'},
+        {role:'DNS',trace:'查詢 www.example.com → 203.0.113.10（示意位址）',analogy:'導航員指出餐廳的位置。'},
+        {role:'網路',trace:'封包送往目的 IP',analogy:'點餐單經過道路走向餐廳。'},
+        {role:'HTTPS',trace:'檢查憑證，建立加密連線',analogy:'在入口核對店家，進入可保護談話的空間。'},
+        {role:'網頁伺服器',trace:'GET /menu?table=3 → 轉交應用程式',analogy:'外場接單，交給廚房現做。'},
+        {role:'後端程式',trace:'驗證桌號；查快取 → 未命中',analogy:'廚師照食譜處理，備料區沒有這份資料。'},
+        {role:'資料庫',trace:'讀取 3 號桌菜單資料',analogy:'廚師向庫房取得需要的資料。'},
+        {role:'HTTP 回應',trace:'200 OK · text/html',analogy:'外場把做好的菜單交回客人，瀏覽器顯示畫面。'}
+      ],
+      static:[
+        {role:'瀏覽器',trace:'解析網址：/menu.html',analogy:'客人要看一份現成菜單。'},
+        {role:'DNS',trace:'查詢 www.example.com → 203.0.113.10（示意位址）',analogy:'導航員指出餐廳的位置。'},
+        {role:'網路',trace:'封包送往目的 IP',analogy:'點餐單經過道路走向餐廳。'},
+        {role:'HTTPS',trace:'檢查憑證，建立加密連線',analogy:'在入口核對店家，安全交談。'},
+        {role:'網頁伺服器',trace:'GET /menu.html → 讀取靜態檔案',analogy:'外場手上已有菜單，直接取出。'},
+        {role:'HTTP 回應',trace:'200 OK · text/html',analogy:'外場把現成菜單交回客人；這張單沒有進廚房與庫房。'}
+      ]
+    };
+    let relayIndex=0,relayAnswered=false,caseIndex=0,layerUnlocked=-1,layerCurrent=-1;
+    let practiceMode='dynamic',prediction=null,practiceStep=-1;
+
+    // 對照：go，切換到指定的教學活動。
+    function activatePanel(id){
+      document.querySelectorAll('.module-link').forEach(button=>{
+        const active=button.dataset.panel===id;
+        button.classList.toggle('is-active',active);
+        if(active)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.pane').forEach(pane=>pane.hidden=pane.id!==id);
+    }
+    // 對照：render，顯示目前的角色接力題目與進度。
+    function renderRelay(){
+      const done=relayIndex>=relayRounds.length;
+      $('relay-history').replaceChildren(...relayRounds.slice(0,relayIndex).map(round=>{
+        const chip=document.createElement('span');chip.className='badge';chip.textContent=round.options[round.answer];return chip;
+      }));
+      $('relay-bar').style.width=(100*relayIndex/relayRounds.length)+'%';
+      $('relay-feedback').className='feedback hidden';$('relay-next').classList.add('hidden');
+      $('relay-options').replaceChildren();
+      if(done){
+        $('relay-stage').textContent='接力完成';$('relay-question').textContent='點餐單已從客人走到庫房';
+        $('relay-clue').textContent='接下來，廚師會整理結果，外場再把回應送回客人。靜態頁面則可能從外場直接回覆。';
+        $('relay-bar').style.width='100%';return;
+      }
+      const round=relayRounds[relayIndex];relayAnswered=false;
+      $('relay-stage').textContent=round.stage+' · '+(relayIndex+1)+' / '+relayRounds.length;
+      $('relay-question').textContent=round.question;$('relay-clue').textContent=round.clue;
+      round.options.forEach((label,i)=>{
+        const button=document.createElement('button');button.type='button';button.className='option';button.textContent=label;
+        button.addEventListener('click',()=>{
+          if(relayAnswered)return;
+          if(i===round.answer){
+            relayAnswered=true;button.classList.add('right');
+            $('relay-feedback').className='feedback good';$('relay-feedback').textContent='答對了。'+round.why;
+            $('relay-next').classList.remove('hidden');
+            [...$('relay-options').children].forEach(choice=>choice.disabled=true);
+          }else{
+            button.classList.add('wrong');$('relay-feedback').className='feedback try';
+            $('relay-feedback').textContent='再想想：'+round.clue;
+          }
+        });
+        $('relay-options').append(button);
+      });
+    }
+    // 對照：renderRelay，顯示故障線索與可能的檢查位置。
+    function renderCase(){
+      $('case-tabs').replaceChildren(...cases.map((item,i)=>{
+        const button=document.createElement('button');button.type='button';button.className='case-tab'+(i===caseIndex?' is-active':'');
+        button.textContent=item.tab;button.setAttribute('aria-current',i===caseIndex?'true':'false');
+        button.addEventListener('click',()=>{caseIndex=i;renderCase()});return button;
+      }));
+      const item=cases[caseIndex];$('case-tag').textContent='情境 '+(caseIndex+1)+' / '+cases.length;
+      $('case-title').textContent=item.title;$('case-symptom').textContent=item.symptom;$('case-clue').textContent=item.clue;
+      $('case-feedback').className='feedback hidden';$('case-options').replaceChildren();
+      item.options.forEach((label,i)=>{
+        const button=document.createElement('button');button.type='button';button.className='option';button.textContent=label;
+        button.addEventListener('click',()=>{
+          [...$('case-options').children].forEach((choice,j)=>{choice.disabled=true;if(j===item.answer)choice.classList.add('right')});
+          if(i!==item.answer)button.classList.add('wrong');
+          $('case-feedback').className='feedback '+(i===item.answer?'good':'try');
+          $('case-feedback').textContent=(i===item.answer?'判斷正確。':'更值得先查的是「'+item.options[item.answer]+'」。')+item.why;
+        });$('case-options').append(button);
+      });
+    }
+    // 對照：render，將已揭露的資訊層級標在餐廳剖面圖上。
+    function renderLayers(){
+      const hasLayer=layerCurrent>=0,layer=layers[layerCurrent];
+      $('map-wrap').classList.toggle('is-empty',!hasLayer);
+      $('map-points').replaceChildren(...layers.slice(0,layerUnlocked+1).map((item,i)=>{
+        const button=document.createElement('button');button.type='button';button.className='map-point'+(i===layerCurrent?' is-current':'');
+        button.style.setProperty('--point-x',item.x+'%');button.style.setProperty('--point-y',item.y+'%');
+        button.setAttribute('aria-label','查看'+item.name);button.title=item.name;
+        button.addEventListener('click',()=>{layerCurrent=i;renderLayers()});return button;
+      }));
+      $('layer-stack').replaceChildren(...layers.slice(0,layerUnlocked+1).map((item,i)=>{
+        const button=document.createElement('button');button.type='button';button.className='layer-chip'+(i===layerCurrent?' is-current':'');
+        button.textContent=item.name;button.addEventListener('click',()=>{layerCurrent=i;renderLayers()});return button;
+      }));
+      $('layer-placeholder').classList.toggle('hidden',hasLayer);$('layer-detail').classList.toggle('hidden',!hasLayer);
+      if(hasLayer){
+        $('map-wrap').style.setProperty('--focus-x',layer.x+'%');$('map-wrap').style.setProperty('--focus-y',layer.y+'%');
+        $('map-caption').textContent=layer.name+' · '+layer.place;
+        $('layer-title').textContent=layer.name;$('layer-place').textContent=layer.place;$('layer-tech').textContent=layer.tech;
+      }else $('map-caption').textContent='先從街對面拿手機的客人開始。';
+      $('layer-next').disabled=layerUnlocked===layers.length-1;
+      $('layer-next').textContent=layerUnlocked===layers.length-1?'全部位置已揭露':'揭露下一個位置';
+    }
+    // 對照：path，根據現成或現做菜單選擇模擬請求的路徑。
+    function resetPractice(){
+      practiceMode=document.querySelector('input[name="practice-mode"]:checked').value;
+      prediction=null;practiceStep=-1;
+      document.querySelectorAll('[data-prediction]').forEach(button=>button.setAttribute('aria-pressed','false'));
+      $('prediction-note').textContent='先選一個答案，才開始模擬。';
+      $('practice-run').disabled=true;$('practice-run').classList.remove('hidden');
+      $('practice-next').classList.add('hidden');$('practice-reset').classList.add('hidden');
+      $('trace-current').classList.add('hidden');$('practice-result').classList.add('hidden');
+      $('trace-list').replaceChildren();$('response-box').textContent='等待請求送出…';
+      $('request-box').textContent=practiceMode==='dynamic'
+        ?'GET /menu?table=3 HTTP/1.1\nHost: www.example.com\n（透過 HTTPS 傳送）'
+        :'GET /menu.html HTTP/1.1\nHost: www.example.com\n（透過 HTTPS 傳送）';
+    }
+    // 對照：renderRelay，逐步顯示模擬紀錄並比對學員的預測。
+    function renderPractice(){
+      const events=practiceEvents[practiceMode],current=events[practiceStep],done=practiceStep===events.length-1;
+      $('trace-current').classList.remove('hidden');$('trace-role').textContent=current.role;
+      $('trace-analogy').textContent=current.analogy;
+      $('trace-list').replaceChildren(...events.slice(0,practiceStep+1).map(event=>{
+        const item=document.createElement('li'),title=document.createElement('strong');title.textContent=event.role;
+        item.append(title,document.createTextNode(event.trace));return item;
+      }));
+      $('practice-next').classList.toggle('hidden',done);$('practice-reset').classList.toggle('hidden',!done);
+      if(done){
+        $('response-box').textContent='HTTP/1.1 200 OK\nContent-Type: text/html\n\n[瀏覽器顯示菜單]';
+        const expected=practiceMode==='dynamic'?'yes':'no';
+        $('practice-result').classList.remove('hidden');
+        $('practice-result').textContent=(prediction===expected?'你預測對了。':'這次與你的預測不同。')+
+          (practiceMode==='dynamic'?'快取未命中，後端程式才向資料庫讀取資料。':'外場直接送出靜態檔案，這張單沒有進入資料庫。');
+      }
+    }
+    document.querySelectorAll('.module-link').forEach(button=>button.addEventListener('click',()=>activatePanel(button.dataset.panel)));
+    $('relay-next').addEventListener('click',()=>{relayIndex++;renderRelay()});
+    $('relay-reset').addEventListener('click',()=>{relayIndex=0;renderRelay()});
+    $('layer-next').addEventListener('click',()=>{if(layerUnlocked<layers.length-1){layerUnlocked++;layerCurrent=layerUnlocked;renderLayers()}});
+    $('layer-reset').addEventListener('click',()=>{layerUnlocked=-1;layerCurrent=-1;renderLayers()});
+    document.querySelectorAll('input[name="practice-mode"]').forEach(radio=>radio.addEventListener('change',resetPractice));
+    document.querySelectorAll('[data-prediction]').forEach(button=>button.addEventListener('click',()=>{
+      prediction=button.dataset.prediction;
+      document.querySelectorAll('[data-prediction]').forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+      $('prediction-note').textContent='答案已記下；送出後逐步觀察。';$('practice-run').disabled=false;
+    }));
+    $('practice-run').addEventListener('click',()=>{practiceStep=0;$('practice-run').classList.add('hidden');renderPractice()});
+    $('practice-next').addEventListener('click',()=>{practiceStep++;renderPractice()});
+    $('practice-reset').addEventListener('click',resetPractice);
+    renderRelay();renderCase();renderLayers();resetPractice();
+  </script>
+</body>
+</html>
