@@ -1,0 +1,32 @@
+/* 資訊餐廳教室 · 共用頁首頁尾（奕立生活風格：藍色主色、綠色小標、白底） */
+.ez-site,.ez-foot{--ez-accent:#1d86d9;--ez-green:#86bc42;--ez-ink:#212529;--ez-muted:#6f6f6f;--ez-line:#e3e8ee;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ez-ink);line-height:1.5}
+.ez-site{position:relative;z-index:20;background:#fff;border-bottom:1px solid var(--ez-line);height:60px}
+.ez-in{max-width:1260px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px;height:100%}
+.ez-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex-shrink:0}
+.ez-brand img{display:block;height:36px;width:auto}
+.ez-brand .t{font-weight:700;font-size:15px;line-height:1.2;border-left:1px solid var(--ez-line);padding-left:12px}
+.ez-brand .t small{display:block;font-size:11px;color:var(--ez-muted);font-weight:400}
+.ez-steps{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ez-steps a{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;text-decoration:none;color:var(--ez-muted);font-size:14px;font-weight:500;white-space:nowrap}
+.ez-steps a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:700}
+.ez-steps a:hover{color:var(--ez-accent);background:#e4f1fc}
+.ez-steps a[aria-current="page"]{background:var(--ez-accent);color:#fff}
+.ez-steps a[aria-current="page"] b{border-color:#fff}
+.ez-steps .arr{color:#c5ced8;font-size:12px}
+.ez-site a:focus-visible,.ez-foot a:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+@media (max-width:760px){.ez-brand .t small{display:none}.ez-steps a span{display:none}.ez-steps a{padding:6px}.ez-steps a[aria-current="page"] span{display:inline}}
+@media (max-width:420px){.ez-brand .t{display:none}}
+
+.ez-foot{background:#fff;border-top:1px solid var(--ez-line);padding:22px 0 26px;font-size:13px;color:var(--ez-muted)}
+.ez-foot .ez-in{flex-wrap:wrap;height:auto;justify-content:space-between;align-items:flex-start}
+.ez-foot p{margin:0;max-width:760px}
+.ez-foot p b{color:var(--ez-ink)}
+.ez-foot .ez-note{margin-top:6px}
+.ez-foot .motto{margin-top:6px;color:var(--ez-green);font-weight:500}
+.ez-next{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ez-next .lbl{font-size:12px;color:var(--ez-green);font-weight:700}
+.ez-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ez-accent);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700}
+.ez-btn:hover{background:#1670b8}
+.ez-btn.ghost{background:#fff;color:var(--ez-accent);border:1.5px solid var(--ez-accent)}
+@media (max-width:760px){.ez-next{align-items:flex-start}}

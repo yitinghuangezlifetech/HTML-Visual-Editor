@@ -20,17 +20,17 @@
     @media(max-width:560px){.shell{padding:0 16px}.header-inner{min-height:66px}.brand img{width:88px}.brand span{font-size:12px;padding-left:10px}.edition{font-size:12px}.intro{padding:29px 0 22px;gap:18px}.intro p{font-size:16px}.mode-box{width:100%}.scene{border-radius:17px}.ticket{width:68px;min-height:83px;padding:6px}.ticket b{font-size:15px}.ticket small{font-size:9px}.pin{width:90px;height:90px}.lesson{border-radius:17px;padding:22px 19px;min-height:465px}.two{grid-template-columns:1fr}.takeaway{grid-template-columns:1fr}.activity-callout{display:block;padding:20px}.activity-callout a{margin-top:15px}.controls button{padding:10px 14px}.scene-label{font-size:12px;padding:5px 8px}}
     @media(prefers-reduced-motion:reduce){.ticket,.pin{transition:none}}
   </style>
-</head>
+<!--ez-css--><link rel="stylesheet" href="../assets/site.css"><!--/ez-css--></head>
 <body>
-  <header><div class="shell header-inner"><div class="brand"><img src="assets/ezlife-logo.png" alt="奕立生活科技"><span>資訊基礎教育</span></div><a class="edition" href="activities.html">四種互動練習</a></div></header>
-  <main class="shell">
+  
+  <!--ez-site--><header class="ez-site"><div class="ez-in"><a class="ez-brand" href="../index.html" title="回課程首頁"><img src="../assets/ezlife-logo.png" alt="EZLife 奕立生活科技" width="112" height="36"><span class="t">資訊餐廳<small>一個網站，一家餐廳</small></span></a><nav class="ez-steps" aria-label="課程步驟"><a href="../it-restaurant.html"><b>1</b><span>資訊餐廳</span></a><span class="arr" aria-hidden="true">›</span><a href="../order-journey/index.html" aria-current="page"><b>2</b><span>點餐單的旅程</span></a><span class="arr" aria-hidden="true">›</span><a href="../order-journey/activities.html"><b>3</b><span>互動練習</span></a></nav></div></header><!--/ez-site--><main class="shell">
     <section class="intro" aria-labelledby="title"><div><div class="eyebrow">從一個問題開始</div><h1 id="title">一張點餐單的旅程</h1><p>客人在手機打開菜單後，這張單要經過誰的手？跟著它走一趟，就能看懂網站如何把請求變成畫面。</p><p style="margin-top:14px"><span class="url">https://www.example.com/menu?table=3</span></p></div><fieldset class="mode-box"><legend>這次要看的菜單</legend><label><input type="radio" name="mode" value="dynamic" checked>現做菜單：需要廚房與庫房</label><label><input type="radio" name="mode" value="static">現成頁面：外場直接回覆</label></fieldset></section>
     <nav class="progress" id="progress" aria-label="點餐單經過的位置"></nav>
     <section class="experience" aria-label="點餐單旅程"><div class="scene" id="scene"><img src="assets/restaurant.jpg" alt="餐廳剖面圖，從客人的家、路口、入口、外場到廚房與庫房"><div class="pin" aria-hidden="true"></div><div class="ticket" aria-hidden="true"><b>點餐單</b><small id="receipt-place">客人的家</small></div><div class="scene-label" id="scene-label"></div></div><article class="lesson" aria-live="polite"><div class="lesson-top"><span class="stage" id="stage"></span><span class="counter" id="counter"></span></div><h2 id="step-title"></h2><p class="summary" id="step-summary"></p><div class="two"><div class="explain"><strong>在餐廳</strong><p id="restaurant"></p></div><div class="explain tech"><strong>在資訊系統</strong><p id="technology"></p></div></div><p class="term">這一步先記住：<b id="term"></b></p><details id="more"><summary>多知道一點</summary><p id="detail"></p></details><div class="controls"><button class="secondary" id="prev" type="button">上一站</button><button class="primary" id="next" type="button">下一站</button></div></article></section>
     <section class="takeaway" aria-label="教學提醒"><div class="note accent"><h2>店長一直在照看全程</h2><p>身分與權限、加密、日誌、監控和備份橫跨各站；安全與維運不是單子的最後一站。</p></div><div class="note"><h2>看完再回想</h2><p>網域幫你記住店名，DNS 查位置，IP 幫封包找到目的地。現成頁面可能不進廚房與庫房。</p></div></section>
     <section class="activity-callout" aria-labelledby="activity-title"><div><h2 id="activity-title">看懂了？換你來判斷。</h2><p>四種互動練習：角色接力、故障定位、剖面圖探索、模擬請求。</p></div><a href="activities.html">進入互動練習</a></section>
   </main>
-  <footer><div class="shell">© 2026 奕立生活科技有限公司　資訊餐廳教學素材。餐廳情境用來建立直覺，實際技術行為以系統設定為準。</div></footer>
+  
   <script>
     const stops=[
       {short:'客人',place:'街對面的家',title:'客人拿出點餐單',summary:'從一個網址開始。',restaurant:'客人用手機打開店家的菜單，說明自己想看哪一頁。',technology:'瀏覽器解析網址，知道要使用 HTTPS、找哪個網域、要求 /menu。',term:'瀏覽器與網址',detail:'table=3 是附在網址上的查詢參數，可讓網站知道客人指定了 3 號桌。',x:14,y:54},
@@ -67,5 +67,5 @@
     document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','SUMMARY'].includes(document.activeElement.tagName))return;const p=path(),n=p.indexOf(index);if(e.key==='ArrowRight'&&n<p.length-1)go(p[n+1]);if(e.key==='ArrowLeft'&&n>0)go(p[n-1])});
     render();
   </script>
-</body>
+<!--ez-foot--><footer class="ez-foot"><div class="ez-in"><div><p><b>© 2026 奕立生活科技有限公司 EZLife Tech</b>　資訊基礎教育。餐廳類比、內容、插畫與互動設計為奕立生活科技原創，未經授權不得轉載或改作。</p><p class="ez-note">餐廳情境用來建立直覺，實際技術行為以系統設定為準。</p><p class="motto">科技始終來自於人性，讓生活更美好。</p></div><div class="ez-next"><span class="lbl">下一步</span><a class="ez-btn" href="../order-journey/activities.html">3　互動練習 →</a></div></div></footer><!--/ez-foot--></body>
 </html>

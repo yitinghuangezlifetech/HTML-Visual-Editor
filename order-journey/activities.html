@@ -22,10 +22,10 @@
     @media(max-width:630px){.shell{padding:0 16px}.header-inner{min-height:66px}.brand img{width:88px}.brand span{font-size:12px;padding-left:10px}.back{font-size:13px}.hero{padding:30px 0 24px}.hero p{font-size:16px}.pane{padding:21px 17px;border-radius:17px}.options,.layer-detail,.practice-setup,.practice-grid{grid-template-columns:1fr}.option{min-height:56px}.scenario{padding:16px}.map-point{width:18px;height:18px}.map-point.is-current{width:27px;height:27px}}
     @media(prefers-reduced-motion:reduce){.thin-bar span{transition:none}}
   </style>
-</head>
+<!--ez-css--><link rel="stylesheet" href="../assets/site.css"><!--/ez-css--></head>
 <body>
-  <header><div class="shell header-inner"><div class="brand"><img src="assets/ezlife-logo.png" alt="奕立生活科技"><span>資訊基礎教育</span></div><a class="back" href="index.html">回到點餐單旅程</a></div></header>
-  <main class="shell">
+  
+  <!--ez-site--><header class="ez-site"><div class="ez-in"><a class="ez-brand" href="../index.html" title="回課程首頁"><img src="../assets/ezlife-logo.png" alt="EZLife 奕立生活科技" width="112" height="36"><span class="t">資訊餐廳<small>一個網站，一家餐廳</small></span></a><nav class="ez-steps" aria-label="課程步驟"><a href="../it-restaurant.html"><b>1</b><span>資訊餐廳</span></a><span class="arr" aria-hidden="true">›</span><a href="../order-journey/index.html"><b>2</b><span>點餐單的旅程</span></a><span class="arr" aria-hidden="true">›</span><a href="../order-journey/activities.html" aria-current="page"><b>3</b><span>互動練習</span></a></nav></div></header><!--/ez-site--><main class="shell">
     <section class="hero"><div><div class="eyebrow">資訊餐廳 · 互動練習</div><h1>從看懂流程，到自己會判斷</h1><p>同一家餐廳，換四種玩法。先跟著角色接力，再找出故障可能發生的位置；最後親手模擬一張網頁請求。</p></div><div class="hero-note"><strong>使用方式</strong>每個活動都能獨立完成。選一種最想嘗試的玩法開始，答錯也會得到線索。</div></section>
     <div class="workspace" id="activities">
       <nav class="modules" aria-label="選擇互動練習">
@@ -67,7 +67,7 @@
       </div>
     </div>
   </main>
-  <footer><div class="shell">© 2026 奕立生活科技有限公司　資訊餐廳教學素材。餐廳情境用來建立直覺；故障診斷與請求紀錄為教學模擬。</div></footer>
+  
   <script>
     const $ = id => document.getElementById(id);
     const relayRounds = [
@@ -252,5 +252,5 @@
     $('practice-reset').addEventListener('click',resetPractice);
     renderRelay();renderCase();renderLayers();resetPractice();
   </script>
-</body>
+<!--ez-foot--><footer class="ez-foot"><div class="ez-in"><div><p><b>© 2026 奕立生活科技有限公司 EZLife Tech</b>　資訊基礎教育。餐廳類比、內容、插畫與互動設計為奕立生活科技原創，未經授權不得轉載或改作。</p><p class="ez-note">餐廳情境用來建立直覺；故障診斷與請求紀錄為教學模擬。</p><p class="motto">科技始終來自於人性，讓生活更美好。</p></div><div class="ez-next"><span class="lbl">完成三站了</span><a class="ez-btn ghost" href="../index.html">回課程首頁</a></div></div></footer><!--/ez-foot--></body>
 </html>
